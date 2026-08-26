@@ -1,0 +1,129 @@
+﻿<Application
+    x:Class="WoodenFishApp.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctwc="using:CommunityToolkit.WinUI.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+                <ResourceDictionary Source="/Styles/TrayIcon.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <!--  全局主题色（浅色 / 深色）  -->
+            <ResourceDictionary.ThemeDictionaries>
+
+                <!--  ========== 浅色模式 ==========  -->
+                <ResourceDictionary x:Key="Light">
+                    <!--  基础背景  -->
+                    <Color x:Key="PageBackgroundColor">#F7F4EF</Color>
+                    <Color x:Key="CardBackgroundColor">#FFFCFA</Color>
+                    <Color x:Key="SecondaryBackgroundColor">#F0EBE3</Color>
+
+                    <!--  木色主色  -->
+                    <Color x:Key="PrimaryWoodColor">#8B5E3C</Color>
+                    <Color x:Key="SecondaryWoodColor">#A67C52</Color>
+                    <Color x:Key="WoodHoverColor">#7A5235</Color>
+
+                    <!--  文字  -->
+                    <Color x:Key="TextPrimaryColor">#3D2B1F</Color>
+                    <Color x:Key="TextSecondaryColor">#9A8F83</Color>
+                    <Color x:Key="TextTertiaryColor">#B8AFA3</Color>
+
+                    <!--  强调色（淡墨绿，克制使用）  -->
+                    <Color x:Key="AccentColor">#4A5D4E</Color>
+                    <Color x:Key="AccentLightColor">#6B7F6E</Color>
+
+                    <!--  边框 / 分割线  -->
+                    <Color x:Key="BorderColor">#E5DFD6</Color>
+                    <Color x:Key="DividerColor">#EDE7DE</Color>
+
+                    <!--  系统覆盖（可选）  -->
+                    <Color x:Key="SystemAccentColor">#8B5E3C</Color>
+
+                    <!--  Brush 定义  -->
+                    <SolidColorBrush x:Key="PageBackgroundBrush" Color="{StaticResource PageBackgroundColor}" />
+                    <SolidColorBrush x:Key="CardBackgroundBrush" Color="{StaticResource CardBackgroundColor}" />
+                    <SolidColorBrush x:Key="SecondaryBackgroundBrush" Color="{StaticResource SecondaryBackgroundColor}" />
+
+                    <SolidColorBrush x:Key="PrimaryWoodBrush" Color="{StaticResource PrimaryWoodColor}" />
+                    <SolidColorBrush x:Key="SecondaryWoodBrush" Color="{StaticResource SecondaryWoodColor}" />
+                    <SolidColorBrush x:Key="WoodHoverBrush" Color="{StaticResource WoodHoverColor}" />
+
+                    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}" />
+                    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}" />
+                    <SolidColorBrush x:Key="TextTertiaryBrush" Color="{StaticResource TextTertiaryColor}" />
+
+                    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+                    <SolidColorBrush x:Key="AccentLightBrush" Color="{StaticResource AccentLightColor}" />
+
+                    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}" />
+                    <SolidColorBrush x:Key="DividerBrush" Color="{StaticResource DividerColor}" />
+                </ResourceDictionary>
+
+                <!--  ========== 深色模式 ==========  -->
+                <ResourceDictionary x:Key="Dark">
+                    <!--  基础背景  -->
+                    <Color x:Key="PageBackgroundColor">#1C1A17</Color>
+                    <Color x:Key="CardBackgroundColor">#25221E</Color>
+                    <Color x:Key="SecondaryBackgroundColor">#2A2723</Color>
+
+                    <!--  木色主色（略提亮，保持温暖）  -->
+                    <Color x:Key="PrimaryWoodColor">#C49A6C</Color>
+                    <Color x:Key="SecondaryWoodColor">#D4B08A</Color>
+                    <Color x:Key="WoodHoverColor">#B8895A</Color>
+
+                    <!--  文字  -->
+                    <Color x:Key="TextPrimaryColor">#E8E0D5</Color>
+                    <Color x:Key="TextSecondaryColor">#A89F93</Color>
+                    <Color x:Key="TextTertiaryColor">#7A7268</Color>
+
+                    <!--  强调色（淡墨绿提亮）  -->
+                    <Color x:Key="AccentColor">#7A9A80</Color>
+                    <Color x:Key="AccentLightColor">#96B49C</Color>
+
+                    <!--  边框 / 分割线  -->
+                    <Color x:Key="BorderColor">#3A3530</Color>
+                    <Color x:Key="DividerColor">#322E29</Color>
+
+                    <!--  系统覆盖（可选）  -->
+                    <Color x:Key="SystemAccentColor">#C49A6C</Color>
+
+                    <!--  Brush 定义  -->
+                    <SolidColorBrush x:Key="PageBackgroundBrush" Color="{StaticResource PageBackgroundColor}" />
+                    <SolidColorBrush x:Key="CardBackgroundBrush" Color="{StaticResource CardBackgroundColor}" />
+                    <SolidColorBrush x:Key="SecondaryBackgroundBrush" Color="{StaticResource SecondaryBackgroundColor}" />
+
+                    <SolidColorBrush x:Key="PrimaryWoodBrush" Color="{StaticResource PrimaryWoodColor}" />
+                    <SolidColorBrush x:Key="SecondaryWoodBrush" Color="{StaticResource SecondaryWoodColor}" />
+                    <SolidColorBrush x:Key="WoodHoverBrush" Color="{StaticResource WoodHoverColor}" />
+
+                    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}" />
+                    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}" />
+                    <SolidColorBrush x:Key="TextTertiaryBrush" Color="{StaticResource TextTertiaryColor}" />
+
+                    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+                    <SolidColorBrush x:Key="AccentLightBrush" Color="{StaticResource AccentLightColor}" />
+
+                    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}" />
+                    <SolidColorBrush x:Key="DividerBrush" Color="{StaticResource DividerColor}" />
+                </ResourceDictionary>
+
+            </ResourceDictionary.ThemeDictionaries>
+
+            <!--#region Application Resources-->
+            <FontFamily x:Key="AppFontFamily">
+                ms-appx:///Assets/Fonts/LXGWWenKai-Regular.ttf#LXGW WenKai
+            </FontFamily>
+            <Style TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}" />
+            </Style>
+            <!--#endregion-->
+
+            <!--#region Converters-->
+            <ctwc:StringFormatConverter x:Key="StringFormatConverter" />
+            <ctwc:FileSizeToFriendlyStringConverter x:Key="FileSizeToFriendlyStringConverter" />
+            <ctwc:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <!--#endregion-->
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

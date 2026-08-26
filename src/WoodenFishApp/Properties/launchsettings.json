@@ -1,0 +1,10 @@
+﻿{
+    "profiles": {
+      "WoodenFishApp (Package)": {
+        "commandName": "MsixPackage"
+      },
+      "WoodenFishApp (Unpackaged)": {
+        "commandName": "Project"
+      }
+    }
+}

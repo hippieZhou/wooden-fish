@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="WoodenFishApp.Views.StatisticsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:animations="using:CommunityToolkit.WinUI.Animations"
+    xmlns:behaviors="using:CommunityToolkit.WinUI.Behaviors"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="using:Microsoft.Xaml.Interactivity"
+    xmlns:local="using:WoodenFishApp.Views"
+    xmlns:lvc="using:LiveChartsCore.SkiaSharpView.WinUI"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:media="using:CommunityToolkit.WinUI.Media"
+    xmlns:uc="using:WoodenFishApp.Views.UserControls"
+    xmlns:ui="using:CommunityToolkit.WinUI"
+    Background="{ThemeResource PageBackgroundBrush}"
+    mc:Ignorable="d">
+
+    <i:Interaction.Behaviors>
+        <i:EventTriggerBehavior EventName="Loaded">
+            <i:InvokeCommandAction Command="{x:Bind ViewModel.LoadedCommand}" />
+        </i:EventTriggerBehavior>
+    </i:Interaction.Behaviors>
+
+    <Grid Padding="24,16,24,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <!--  标题栏  -->
+            <RowDefinition Height="20" />
+            <RowDefinition Height="Auto" />
+            <!--  四个数据卡片  -->
+            <RowDefinition Height="28" />
+            <RowDefinition Height="*" />
+            <!--  柱状图  -->
+        </Grid.RowDefinitions>
+
+        <!--  标题栏  -->
+        <Grid Grid.Row="0">
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontSize="22"
+                FontWeight="SemiBold"
+                Foreground="{ThemeResource TextPrimaryBrush}"
+                Text="统计" />
+        </Grid>
+
+        <!--  四个数据卡片  -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!--  今日  -->
+            <uc:StatCard
+                Grid.Column="0"
+                Count="{x:Bind ViewModel.TodayCount, Mode=OneWay}"
+                Glyph="&#xE8B8;"
+                Glyphground="{ThemeResource PrimaryWoodBrush}"
+                Text="今日功课" />
+
+            <!--  本周  -->
+            <uc:StatCard
+                Grid.Column="2"
+                Count="{x:Bind ViewModel.WeekCount, Mode=OneWay}"
+                Glyph="&#xE8BE;"
+                Glyphground="{ThemeResource AccentBrush}"
+                Text="本周功课" />
+
+            <!--  连续  -->
+            <uc:StatCard
+                Grid.Column="4"
+                Count="{x:Bind ViewModel.StreakDays, Mode=OneWay}"
+                Glyph="&#xE9CA;"
+                Glyphground="#E07A3D"
+                Text="连续打卡" />
+
+            <!--  历史最高  -->
+            <uc:StatCard
+                Grid.Column="6"
+                Count="{x:Bind ViewModel.AllTimeHigh, Mode=OneWay}"
+                Glyph="&#xE735;"
+                Glyphground="#C9A227"
+                Text="历史最高" />
+        </Grid>
+
+        <!--  柱状图区域  -->
+        <Border
+            Grid.Row="4"
+            Padding="20,16"
+            Background="{ThemeResource CardBackgroundBrush}"
+            CornerRadius="{StaticResource OverlayCornerRadius}"
+            Translation="0,0,32">
+            <Border.Shadow>
+                <ThemeShadow />
+            </Border.Shadow>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="12" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock
+                    Grid.Row="0"
+                    FontSize="15"
+                    FontWeight="Medium"
+                    Foreground="{ThemeResource TextPrimaryBrush}"
+                    Text="最近 7 天敲击次数" />
+
+                <!--  https://livecharts.dev/docs/WinUi/2.0.4/samples.bars.withBackground  -->
+                <lvc:CartesianChart
+                    Grid.Row="2"
+                    AnimationsSpeed="00:00:00.4"
+                    Background="Transparent"
+                    LegendPosition="Hidden"
+                    TooltipPosition="Top">
+                    <lvc:CartesianChart.Series>
+                        <lvc:SeriesCollection>
+                            <lvc:XamlColumnSeries
+                                Name="每日敲击"
+                                DataLabelsPaint="{lvc:SolidColorPaint Color='#5A5046'}"
+                                DataLabelsPosition="Top"
+                                DataLabelsSize="12"
+                                Fill="{lvc:SolidColorPaint Color='#8B5E3C'}"
+                                MaxBarWidth="32"
+                                Rx="4"
+                                Ry="4"
+                                Stroke="{x:Null}"
+                                Values="{x:Bind ViewModel.WeekValues, Mode=OneWay}" />
+                        </lvc:SeriesCollection>
+                    </lvc:CartesianChart.Series>
+                    <lvc:CartesianChart.XAxes>
+                        <lvc:AxesCollection>
+                            <!--  标签颜色 ：LabelsPaint  -->
+                            <!--  分隔线颜色 + 粗细 ：SeparatorsPaint  -->
+                            <lvc:XamlAxis
+                                ForceStepToMin="True"
+                                Labels="{x:Bind ViewModel.WeekLabels, Mode=OneTime}"
+                                LabelsPaint="{lvc:SolidColorPaint Color='#5A5046'}"
+                                MinStep="1" />
+                        </lvc:AxesCollection>
+                    </lvc:CartesianChart.XAxes>
+                    <lvc:CartesianChart.YAxes>
+                        <lvc:AxesCollection>
+                            <lvc:XamlAxis
+                                LabelsPaint="{lvc:SolidColorPaint Color='#5A5046'}"
+                                MinLimit="0"
+                                SeparatorsPaint="{lvc:SolidColorPaint Color='#C8BEB4',
+                                                                      StrokeWidth=0.6}" />
+                        </lvc:AxesCollection>
+                    </lvc:CartesianChart.YAxes>
+                </lvc:CartesianChart>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="WoodenFishApp.Views.UserControls.FishPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:animations="using:CommunityToolkit.WinUI.Animations"
+    xmlns:behaviors="using:CommunityToolkit.WinUI.Behaviors"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="using:Microsoft.Xaml.Interactivity"
+    xmlns:local="using:WoodenFishApp.Views.UserControls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:media="using:CommunityToolkit.WinUI.Media"
+    xmlns:ui="using:CommunityToolkit.WinUI"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <!--
+            功德 +1 动画
+            Scale:
+            0.5 → 1.0
+            Translation:
+            0 → -100
+            Opacity:
+            1 → 0
+        -->
+        <animations:AnimationSet x:Key="MeritAnimation" x:Name="MeritAnimation">
+            <animations:ScaleAnimation
+                EasingMode="EaseOut"
+                EasingType="Cubic"
+                From="0.5"
+                To="1.0"
+                Duration="0:0:0.18" />
+            <animations:TranslationAnimation
+                EasingMode="EaseOut"
+                EasingType="Cubic"
+                From="0,0,0"
+                To="0,-100,0"
+                Duration="0:0:0.8" />
+            <animations:OpacityAnimation
+                EasingMode="EaseIn"
+                EasingType="Cubic"
+                From="1"
+                To="0"
+                Duration="0:0:0.8" />
+        </animations:AnimationSet>
+
+    </UserControl.Resources>
+
+    <Grid>
+        <!--  木鱼主体  -->
+        <Image
+            x:Name="FishImage"
+            Width="320"
+            Height="320"
+            ui:VisualExtensions.NormalizedCenterPoint="0.5,0.5"
+            Source="ms-appx:///Assets/WoodenFish.png"
+            Stretch="Uniform">
+            <animations:Explicit.Animations>
+                <!--  木鱼敲击动画: 1.00 -> 1.04 ->  0.98 ->1.00  -->
+                <animations:AnimationSet x:Name="FishHitAnimation" IsSequential="True">
+                    <!--  放大  -->
+                    <animations:ScaleAnimation
+                        EasingMode="EaseOut"
+                        EasingType="Cubic"
+                        From="1"
+                        To="1.04"
+                        Duration="0:0:0.06" />
+                    <!--  压缩  -->
+                    <animations:ScaleAnimation
+                        EasingMode="EaseInOut"
+                        EasingType="Cubic"
+                        From="1.04"
+                        To="0.98"
+                        Duration="0:0:0.06" />
+                    <!--  回弹  -->
+                    <animations:ScaleAnimation
+                        EasingMode="EaseOut"
+                        EasingType="Cubic"
+                        From="0.98"
+                        To="1"
+                        Duration="0:0:0.12" />
+                </animations:AnimationSet>
+            </animations:Explicit.Animations>
+        </Image>
+
+        <!--  木鱼棍  -->
+        <Image x:Name="StickImage">
+            <animations:Explicit.Animations>
+                <animations:AnimationSet x:Name="StickHitAnimation" />
+            </animations:Explicit.Animations>
+        </Image>
+
+        <!--  功德动画层  -->
+        <Canvas
+            x:Name="MeritCanvas"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            IsHitTestVisible="False" />
+
+        <!--  透明点击热区，比实际图片稍微大一点，提高点击体验。  -->
+        <Rectangle
+            x:Name="FishHitArea"
+            Width="340"
+            Height="340"
+            Fill="Transparent"
+            RadiusX="20"
+            RadiusY="20">
+            <i:Interaction.Behaviors>
+                <!--  PointerPressed -> 启动木鱼动画  -->
+                <i:EventTriggerBehavior EventName="PointerPressed">
+                    <behaviors:StartAnimationAction Animation="{x:Bind FishHitAnimation}" />
+                    <i:CallMethodAction MethodName="ShowMeritAnimation" TargetObject="{x:Bind}" />
+                    <i:InvokeCommandAction Command="{x:Bind KnockCommand}" />
+                </i:EventTriggerBehavior>
+            </i:Interaction.Behaviors>
+        </Rectangle>
+    </Grid>
+</UserControl>

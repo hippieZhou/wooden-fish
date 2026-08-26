@@ -1,0 +1,54 @@
+<Project>
+  <PropertyGroup>
+    <!-- C# language version -->
+    <LangVersion>preview</LangVersion>
+
+	<!--Workaround for https://github.com/microsoft/microsoft-ui-xaml/issues/10855-->
+	<NoWarn>$(NoWarn);CS0618;NU1903</NoWarn>
+
+	<!-- Warning level + TreatWarningsAsErrors -->
+    <WarningLevel>7</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);CS1591</WarningsNotAsErrors>
+
+    <!-- Implicit usings + nullable -->
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <!-- EditorConfig -->
+    <EditorConfigFilePath>$(MSBuildThisFileDirectory).editorconfig</EditorConfigFilePath>
+
+    <!-- Deterministic builds -->
+    <Deterministic>true</Deterministic>
+    <Features>strict</Features>
+
+    <!-- Default namespace pattern: derived from project name -->
+    <RootNamespace>$(MSBuildProjectName)</RootNamespace>
+
+    <!-- Build/Publish configuration defaults -->
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">x64</Platform>
+    <DebugType>portable</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+    <Optimize Condition="'$(Configuration)' == 'Release'">true</Optimize>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <!-- Central package management -->
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+
+    <!-- Analysis -->
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+
+  <!-- Unified output paths: only the WinUI app sets UseCustomUnifiedOutDir -->
+  <PropertyGroup Condition="'$(UseCustomUnifiedOutDir)' == 'true'">
+    <BuildOutDir>$([MSBuild]::NormalizeDirectory('$(SolutionDir)', '_build', '$(Platform)', '$(Configuration)'))</BuildOutDir>
+    <OutDir>$([MSBuild]::NormalizeDirectory('$(BuildOutDir)', '$(MSBuildProjectName)', 'bin'))</OutDir>
+    <IntDir>$([MSBuild]::NormalizeDirectory('$(BuildOutDir)', '$(MSBuildProjectName)', 'obj'))</IntDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+  	<AdditionalFiles Include="$(EditorConfigFilePath)" />
+  </ItemGroup>
+</Project>

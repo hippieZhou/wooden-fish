@@ -1,0 +1,200 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="WoodenFishApp.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:animations="using:CommunityToolkit.WinUI.Animations"
+    xmlns:behaviors="using:CommunityToolkit.WinUI.Behaviors"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="using:Microsoft.Xaml.Interactivity"
+    xmlns:local="using:WoodenFishApp.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:media="using:CommunityToolkit.WinUI.Media"
+    xmlns:numerics="using:System.Numerics"
+    xmlns:uc="using:WoodenFishApp.Views.UserControls"
+    xmlns:ui="using:CommunityToolkit.WinUI"
+    Background="{ThemeResource PageBackgroundBrush}"
+    mc:Ignorable="d">
+    <i:Interaction.Behaviors>
+        <i:EventTriggerBehavior EventName="Loaded">
+            <i:InvokeCommandAction Command="{x:Bind ViewModel.LoadedCommand}" />
+        </i:EventTriggerBehavior>
+    </i:Interaction.Behaviors>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <!--  经文区域  -->
+            <RowDefinition Height="*" />
+            <!--  木鱼 + 计数  -->
+            <RowDefinition Height="Auto" />
+            <!--  底部操作栏  -->
+        </Grid.RowDefinitions>
+
+        <!--  ========== 1. 顶部经文（可选） ==========  -->
+        <TextBlock
+            Grid.Row="0"
+            Margin="40,48,40,0"
+            HorizontalAlignment="Center"
+            FontSize="16"
+            Foreground="{ThemeResource TextSecondaryBrush}"
+            Opacity="0.85"
+            Text="{x:Bind ViewModel.CurrentScripture, Mode=OneWay}"
+            TextAlignment="Center"
+            TextWrapping="Wrap"
+            Visibility="{x:Bind ViewModel.IsScriptureVisible, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+        <!--  ========== 2. 中央区域：木鱼 + 计数 ==========  -->
+        <Grid Grid.Row="1" VerticalAlignment="Center">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <!--  木鱼  -->
+                <RowDefinition Height="32" />
+                <!--  间距  -->
+                <RowDefinition Height="Auto" />
+                <!--  本次计数  -->
+                <RowDefinition Height="12" />
+                <RowDefinition Height="Auto" />
+                <!--  今日 / 总计  -->
+            </Grid.RowDefinitions>
+
+            <!--  木鱼（可点击）  -->
+            <uc:FishPanel
+                Grid.Row="0"
+                HorizontalAlignment="Center"
+                KnockCommand="{x:Bind ViewModel.KnockCommand}" />
+
+            <!--  本次计数（最突出）  -->
+            <StackPanel Grid.Row="2" HorizontalAlignment="Center">
+                <TextBlock
+                    Margin="0,0,0,4"
+                    HorizontalAlignment="Center"
+                    FontSize="15"
+                    Foreground="{ThemeResource TextSecondaryBrush}"
+                    Text="本次" />
+
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    CharacterSpacing="-20"
+                    FontSize="56"
+                    FontWeight="SemiBold"
+                    Foreground="{ThemeResource TextPrimaryBrush}"
+                    Text="{x:Bind ViewModel.CountState.CurrentCount, Mode=OneWay, Converter={StaticResource StringFormatConverter}, ConverterParameter='{}{0:N0}'}" />
+            </StackPanel>
+
+            <!--  今日 / 总计  -->
+            <StackPanel
+                Grid.Row="4"
+                HorizontalAlignment="Center"
+                Orientation="Horizontal"
+                Spacing="24">
+
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontSize="14"
+                        Foreground="{ThemeResource TextSecondaryBrush}"
+                        Text="今日" />
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontSize="16"
+                        FontWeight="Medium"
+                        Foreground="{ThemeResource TextPrimaryBrush}"
+                        Text="{x:Bind ViewModel.CountState.TodayCount, Mode=OneWay, Converter={StaticResource StringFormatConverter}, ConverterParameter='{}{0:N0}'}" />
+                </StackPanel>
+
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="14"
+                    Foreground="{ThemeResource TextTertiaryBrush}"
+                    Text="|" />
+
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontSize="14"
+                        Foreground="{ThemeResource TextSecondaryBrush}"
+                        Text="总计" />
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontSize="16"
+                        FontWeight="Medium"
+                        Foreground="{ThemeResource TextPrimaryBrush}"
+                        Text="{x:Bind ViewModel.CountState.TotalCount, Mode=OneWay, Converter={StaticResource StringFormatConverter}, ConverterParameter='{}{0:N0}'}" />
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <!--  ========== 3. 底部操作栏 ==========  -->
+        <Grid
+            Grid.Row="2"
+            MaxWidth="680"
+            Margin="12,24"
+            Padding="12"
+            Background="{ThemeResource CardBackgroundBrush}"
+            BorderBrush="{ThemeResource DividerBrush}"
+            BorderThickness="1"
+            CornerRadius="{ThemeResource OverlayCornerRadius}"
+            Translation="0,0,32"
+            Visibility="Visible">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.Shadow>
+                <ThemeShadow />
+            </Grid.Shadow>
+            <Grid.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="Width" Value="1" />
+                    <Setter Property="Background" Value="{ThemeResource DividerBrush}" />
+                    <Setter Property="Opacity" Value="0.4" />
+                </Style>
+            </Grid.Resources>
+
+            <!--  重置  -->
+            <uc:IconButton
+                Grid.Column="0"
+                Command="{x:Bind ViewModel.ResetSessionCommand}"
+                Glyph="&#xE72C;"
+                Text="重置" />
+
+            <Border Grid.Column="1" />
+
+            <!--  统计  -->
+            <uc:IconButton
+                Grid.Column="2"
+                Command="{x:Bind ViewModel.NavigateToStatisticsCommand}"
+                Glyph="&#xE9D2;"
+                Text="统计" />
+
+
+            <Border Grid.Column="3" />
+
+            <!--  设置  -->
+            <uc:IconButton
+                Grid.Column="4"
+                Command="{x:Bind ViewModel.NavigateToSettingsCommand}"
+                Glyph="&#xE713;"
+                Text="设置" />
+        </Grid>
+
+        <!--  ==========4. 祝贺弹框 ==========  -->
+        <ContentDialog
+            x:Name="CongratulationsDialog"
+            Grid.Row="0"
+            Grid.RowSpan="3"
+            DefaultButton="Primary"
+            PrimaryButtonText="继续敲木鱼"
+            SecondaryButtonText="关闭"
+            Style="{ThemeResource DefaultContentDialogStyle}">
+            <ContentDialog.Content>
+                <uc:CongratulationsPanel ViewModel="{x:Bind Congratulations, Mode=OneWay}" />
+            </ContentDialog.Content>
+        </ContentDialog>
+
+    </Grid>
+</Page>
