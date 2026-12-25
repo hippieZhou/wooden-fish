@@ -21,7 +21,7 @@ public sealed partial class CongratulationsPanel : UserControl
         Loaded += OnLoaded;
         Unloaded += OnUnLoaded;
 
-        CelebrationRoot.DoubleTapped += async (s, e) =>
+        CelebrationRoot.DoubleTapped += (s, e) =>
         {
             OnUnLoaded(s, e);
             OnLoaded(s, e);

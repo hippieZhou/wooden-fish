@@ -1,4 +1,4 @@
-﻿// Copyright (c) hippieZhou. All rights reserved.
+// Copyright (c) hippieZhou. All rights reserved.
 
 using WoodenFishApp.Helpers;
 using WoodenFishApp.Services;
@@ -21,7 +21,6 @@ public class TrayIconSettings : ITrayIconSettings
     public async Task InitializeAsync()
     {
         Enabled = await LoadEnabledFromSettingsAsync();
-        await Task.CompletedTask;
     }
 
     public async Task SetEnabledAsync(bool value)
@@ -37,7 +36,7 @@ public class TrayIconSettings : ITrayIconSettings
         return await _localSettingsService.ReadSettingAsync<bool>(SettingsKey);
     }
 
-    public async Task SetRequestedEnabledAsync()
+    public Task SetRequestedEnabledAsync()
     {
         if (Enabled)
         {
@@ -47,6 +46,8 @@ public class TrayIconSettings : ITrayIconSettings
         {
             TrayIconManager.Default.RequestHide();
         }
+
+        return Task.CompletedTask;
     }
 
     private async Task SaveEnabledInSettingsAsync(bool enabled)

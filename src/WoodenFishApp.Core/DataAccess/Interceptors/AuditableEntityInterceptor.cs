@@ -2,7 +2,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using WoodenFishApp.Core.DataAccess.Entities;
-using WoodenFishApp.Core.Helpers;
 
 namespace WoodenFishApp.Core.DataAccess.Interceptors;
 
@@ -11,10 +10,6 @@ namespace WoodenFishApp.Core.DataAccess.Interceptors;
 /// </summary>
 public sealed class AuditableEntityInterceptor : SaveChangesInterceptor
 {
-    public AuditableEntityInterceptor()
-    {
-    }
-
     public static void ApplyInsertDefaults(ChangeTracker changeTracker)
     {
         foreach (var entry in changeTracker.Entries<BaseEntry>())

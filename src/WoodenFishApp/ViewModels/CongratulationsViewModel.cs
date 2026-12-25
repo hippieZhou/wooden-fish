@@ -1,4 +1,4 @@
-﻿// Copyright (c) hippieZhou. All rights reserved.
+// Copyright (c) hippieZhou. All rights reserved.
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
@@ -63,7 +63,7 @@ public partial class CongratulationsViewModel :
             await _dialogSemaphore.WaitAsync();
             try
             {
-                var result = await _dialog.ShowAsync();
+                await _dialog.ShowAsync();
             }
             catch (Exception ex)
             {

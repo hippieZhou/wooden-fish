@@ -1,4 +1,4 @@
-﻿// Copyright (c) hippieZhou. All rights reserved.
+// Copyright (c) hippieZhou. All rights reserved.
 
 using Microsoft.UI.Xaml;
 using WoodenFishApp.Services;
@@ -21,10 +21,9 @@ public class DefaultActivationHandler : ActivationHandler<LaunchActivatedEventAr
         return _navigationService.Frame?.Content == null;
     }
 
-    protected async override Task HandleInternalAsync(LaunchActivatedEventArgs args)
+    protected override Task HandleInternalAsync(LaunchActivatedEventArgs args)
     {
         _navigationService.NavigateTo(typeof(HomeViewModel).FullName!, args.Arguments);
-
-        await Task.CompletedTask;
+        return Task.CompletedTask;
     }
 }

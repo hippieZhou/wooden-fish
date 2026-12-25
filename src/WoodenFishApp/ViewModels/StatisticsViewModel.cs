@@ -1,4 +1,4 @@
-﻿// Copyright (c) hippieZhou. All rights reserved.
+// Copyright (c) hippieZhou. All rights reserved.
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -7,7 +7,7 @@ using WoodenFishApp.Services;
 
 namespace WoodenFishApp.ViewModels;
 
-public partial class StatisticsViewModel : ObservableRecipient
+public partial class StatisticsViewModel : ObservableObject
 {
     private readonly IStatisticsService _statisticsService;
 

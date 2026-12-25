@@ -1,9 +1,4 @@
-﻿// Copyright (c) hippieZhou. All rights reserved.
-
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Text;
+// Copyright (c) hippieZhou. All rights reserved.
 
 namespace WoodenFishApp.Core.DataAccess.Entities;
 

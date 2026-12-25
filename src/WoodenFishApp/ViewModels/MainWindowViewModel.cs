@@ -1,4 +1,4 @@
-﻿// Copyright (c) hippieZhou. All rights reserved.
+// Copyright (c) hippieZhou. All rights reserved.
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -7,11 +7,10 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using WoodenFishApp.Services;
-using WoodenFishApp.Services.Impl;
 
 namespace WoodenFishApp.ViewModels;
 
-public partial class MainWindowViewModel : ObservableRecipient
+public partial class MainWindowViewModel : ObservableObject
 {
     private readonly IPersistenceService _persistenceService;
     private readonly INavigationService _navigationService;

@@ -16,11 +16,4 @@ public sealed class AppDbContext : DbContext
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
     }
-
-    public async Task<int> GetTodayCount()
-    {
-        var today = DateOnly.FromDateTime(DateTime.Now);
-        var todayRecord = await DailyKnockRecords.AsNoTracking().FirstOrDefaultAsync(x => x.Date == today);
-        return todayRecord?.Count ?? 0;
-    }
 }

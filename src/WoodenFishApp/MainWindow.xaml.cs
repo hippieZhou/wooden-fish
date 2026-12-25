@@ -4,7 +4,6 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Windows.UI.ViewManagement;
 using WoodenFishApp.Extensions;
-using WoodenFishApp.Services;
 using WoodenFishApp.Settings;
 using WoodenFishApp.ViewModels;
 
@@ -13,11 +12,10 @@ namespace WoodenFishApp;
 public sealed partial class MainWindow : WindowEx
 {
     private readonly UISettings settings;
-    private readonly IDispatcher _dispatcher;
 
     public MainWindowViewModel ViewModel { get; }
 
-    public MainWindow(MainWindowViewModel viewModel, IDispatcher dispatcher)
+    public MainWindow(MainWindowViewModel viewModel)
     {
         this.InitializeComponent();
         this.SetCustomTitleBar(AppTitleBar);
@@ -26,7 +24,6 @@ public sealed partial class MainWindow : WindowEx
         settings = new UISettings();
         settings.ColorValuesChanged += Settings_ColorValuesChanged;
 
-        _dispatcher = dispatcher;
         ViewModel = viewModel;
         ViewModel.Initialize(NavigationFrame);
 
@@ -40,7 +37,7 @@ public sealed partial class MainWindow : WindowEx
 
     private void Settings_ColorValuesChanged(UISettings sender, object args)
     {
-        _dispatcher.TryEnqueue(() =>
+        DispatcherQueue.TryEnqueue(() =>
         {
             this.ApplySystemThemeToCaptionButtons(RootGrid.ActualTheme);
         });

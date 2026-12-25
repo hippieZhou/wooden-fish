@@ -231,12 +231,12 @@
                                 FontFamily="Consolas"
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                 IsTextSelectionEnabled="True"
-                                Text="git clone git@github.com:hippieZhou/WoodenFishApp.git" />
+                                Text="git clone git@github.com:hippieZhou/wooden-fish.git" />
                         </controls:SettingsCard>
                         <controls:SettingsCard
                             ActionIcon="{ui:FontIcon Glyph=&#xE8A7;}"
                             Command="{x:Bind ViewModel.BugRequestCommand}"
-                            CommandParameter="https://github.com/hippieZhou/WoodenFishApp/issues/new/choose"
+                            CommandParameter="https://github.com/hippieZhou/wooden-fish/issues/new/choose"
                             Header="提交错误报告或请求新示例"
                             IsClickEnabled="True" />
                         <controls:SettingsCard

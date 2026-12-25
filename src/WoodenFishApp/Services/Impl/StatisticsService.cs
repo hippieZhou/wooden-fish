@@ -1,10 +1,8 @@
-﻿// Copyright (c) hippieZhou. All rights reserved.
+// Copyright (c) hippieZhou. All rights reserved.
 
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 using WoodenFishApp.Core.DataAccess;
 using WoodenFishApp.Core.DataAccess.Entities;
-using WoodenFishApp.Models;
 
 namespace WoodenFishApp.Services.Impl;
 
@@ -98,15 +96,6 @@ public class StatisticsService : IStatisticsService
     }
 
     /// <summary>
-    /// 获取本周敲击总数（最近7天求和）
-    /// </summary>
-    public async Task<int> GetWeekCountAsync()
-    {
-        var last7Days = await GetLast7DaysAsync();
-        return last7Days.Sum(x => x.Count);
-    }
-
-    /// <summary>
     /// 获取当前连续打卡天数
     /// </summary>
     public async Task<int> GetCurrentStreakAsync()
@@ -143,29 +132,5 @@ public class StatisticsService : IStatisticsService
     {
         await using var db = await _dbContextFactory.CreateDbContextAsync();
         return await db.DailyKnockRecords.MaxAsync(x => (int?)x.Count) ?? 0;
-    }
-
-    /// <summary>
-    /// 手动保存/更新某日数据（跨天或修正时使用）
-    /// </summary>
-    public async Task SaveDailyRecordAsync(DateOnly date, int count)
-    {
-        await using var db = await _dbContextFactory.CreateDbContextAsync();
-
-        var record = await db.DailyKnockRecords.FirstOrDefaultAsync(x => x.Date == date);
-        if (record == null)
-        {
-            db.DailyKnockRecords.Add(new DailyKnockEntity
-            {
-                Date = date,
-                Count = count
-            });
-        }
-        else
-        {
-            record.Count = count;
-        }
-
-        await db.SaveChangesAsync();
     }
 }

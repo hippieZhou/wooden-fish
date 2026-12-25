@@ -18,7 +18,7 @@ using WoodenFishApp.Settings;
 
 namespace WoodenFishApp.ViewModels;
 
-public partial class SettingsViewModel : ObservableRecipient
+public partial class SettingsViewModel : ObservableObject
 {
     private readonly IThemeSettings _themeSelectorService;
     private readonly ILanguageSettings _langSelectorService;

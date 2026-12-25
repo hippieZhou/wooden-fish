@@ -1,4 +1,4 @@
-﻿<Application
+<Application
     x:Class="WoodenFishApp.App"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -121,7 +121,6 @@
 
             <!--#region Converters-->
             <ctwc:StringFormatConverter x:Key="StringFormatConverter" />
-            <ctwc:FileSizeToFriendlyStringConverter x:Key="FileSizeToFriendlyStringConverter" />
             <ctwc:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
             <!--#endregion-->
         </ResourceDictionary>
