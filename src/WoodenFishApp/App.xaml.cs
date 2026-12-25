@@ -1,4 +1,4 @@
-﻿// Copyright (c) hippieZhou. All rights reserved.
+// Copyright (c) hippieZhou. All rights reserved.
 
 using CommunityToolkit.WinUI;
 using Microsoft.Extensions.Hosting;
@@ -20,8 +20,6 @@ public partial class App : Application
     // https://docs.microsoft.com/dotnet/core/extensions/dependency-injection
     // https://docs.microsoft.com/dotnet/core/extensions/configuration
     // https://docs.microsoft.com/dotnet/core/extensions/logging
-    // https://x.com/i/grok?conversation=2092431953194840234
-    // https://chatgpt.com/c/6a9048f1-cd98-83ee-93d8-830c4a005d2e
     public IHost Host
     {
         get;
@@ -48,7 +46,7 @@ public partial class App : Application
         Host = Microsoft.Extensions.Hosting.Host.
         CreateDefaultBuilder().
         UseContentRoot(AppContext.BaseDirectory).
-        ConfigureServices((context, services) => services.RegisterAll(context)).
+        ConfigureServices((_, services) => services.RegisterAll()).
         Build();
 
         SetupGlobalExceptionHandlers();

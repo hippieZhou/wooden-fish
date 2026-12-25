@@ -1,10 +1,9 @@
-﻿// Copyright (c) hippieZhou. All rights reserved.
+// Copyright (c) hippieZhou. All rights reserved.
 
 using CommunityToolkit.WinUI;
 using DesktopFlyouts;
 using Microsoft.UI.Dispatching;
 using Windows.ApplicationModel;
-using Windows.Foundation;
 using WoodenFishApp.Views;
 
 namespace WoodenFishApp.Helpers;
@@ -16,7 +15,6 @@ internal sealed partial class TrayIconManager : IDisposable
 
     internal SystemTrayIcon? SystemTrayIcon { get; private set; }
     internal DesktopFlyout? DesktopFlyout { get; private set; }
-    internal Action ExitApplication { get; private set; }
     internal DispatcherQueue _dispatcherQueue { get; private set; }
 
     private bool _disposed;
@@ -52,32 +50,33 @@ internal sealed partial class TrayIconManager : IDisposable
         });
     }
 
-    private void ToggleFlyout(Point? point = null)
+    private void ToggleFlyout()
     {
         if (DesktopFlyout is null)
             return;
 
-        if (DesktopFlyout.IsOpen)
+        if (DesktopFlyout.TransitionState is not DesktopFlyoutTransitionState.Closed)
         {
             DesktopFlyout.Hide();
         }
         else
         {
-            if (DesktopFlyout is TrayFlyout && point is not null)
+            if (SystemTrayIcon is not null &&
+                DesktopFlyout.TryShow(DesktopFlyoutPosition.ForTrayIcon(SystemTrayIcon)))
             {
-                DesktopFlyout.Show(new((int)point.Value.X, (int)point.Value.Y));
+                return;
+            }
 
-            }
-            else
-            {
-                DesktopFlyout.Show();
-            }
+            DesktopFlyout.Show(DesktopFlyoutPosition.InWorkArea(
+                DesktopFlyoutWorkAreaPosition.BottomRight,
+                DesktopFlyoutMonitorSelection.Cursor,
+                DesktopFlyoutPopupDirection.Vertical));
         }
     }
 
     private void SystemTrayIcon_LeftClicked(object? sender, MouseEventReceivedEventArgs e)
     {
-        ToggleFlyout(new(e.Point.X, e.Point.Y));
+        ToggleFlyout();
     }
 
     public void Dispose()
@@ -93,7 +92,5 @@ internal sealed partial class TrayIconManager : IDisposable
 
         SystemTrayIcon = null;
         DesktopFlyout = null;
-
-        GC.SuppressFinalize(this);
     }
 }

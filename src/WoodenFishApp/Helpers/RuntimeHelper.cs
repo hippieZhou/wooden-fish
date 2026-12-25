@@ -1,4 +1,4 @@
-﻿// Copyright (c) hippieZhou. All rights reserved.
+// Copyright (c) hippieZhou. All rights reserved.
 
 using CommunityToolkit.WinUI;
 using Microsoft.WindowsAppSDK;
@@ -7,7 +7,6 @@ using System.Runtime.InteropServices;
 using System.Text;
 using Windows.ApplicationModel;
 using Windows.Storage;
-using WoodenFishApp.Options;
 
 namespace WoodenFishApp.Helpers;
 
@@ -108,10 +107,7 @@ public static class RuntimeHelper
 
         try
         {
-            var totalSize = Directory.Exists(logBaseDir)
-                ? Directory.EnumerateFiles(logBaseDir, "*", SearchOption.AllDirectories).Sum(file => new FileInfo(file).Length)
-                : 0;
-            return totalSize;
+            return Directory.EnumerateFiles(logBaseDir, "*", SearchOption.AllDirectories).Sum(file => new FileInfo(file).Length);
         }
         catch (Exception ex)
         {

@@ -1,4 +1,4 @@
-﻿// Copyright (c) hippieZhou. All rights reserved.
+// Copyright (c) hippieZhou. All rights reserved.
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -7,7 +7,7 @@ using WoodenFishApp.Services;
 
 namespace WoodenFishApp.ViewModels;
 
-public partial class HomeViewModel : ObservableRecipient
+public partial class HomeViewModel : ObservableObject
 {
     private readonly IPersistenceService _persistenceService;
     private readonly INavigationService _navigationService;
@@ -20,7 +20,6 @@ public partial class HomeViewModel : ObservableRecipient
 
         _persistenceService = persistenceService;
         _navigationService = navigationService;
-        IsActive = true;
     }
 
     // ==================== 计数相关 ====================
@@ -37,7 +36,7 @@ public partial class HomeViewModel : ObservableRecipient
     // ==================== 命令 ====================
 
     [RelayCommand]
-    private async Task Loaded(CancellationToken cancellationToken)
+    private async Task Loaded()
     {
         // 初始化数据
         await LoadDataAsync();

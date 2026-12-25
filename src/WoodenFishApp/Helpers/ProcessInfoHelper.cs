@@ -1,20 +1,15 @@
-﻿// Copyright (c) hippieZhou. All rights reserved.
+// Copyright (c) hippieZhou. All rights reserved.
 
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Text;
 
 namespace WoodenFishApp.Helpers;
 
 public static partial class ProcessInfoHelper
 {
     private static readonly FileVersionInfo _fileVersionInfo;
-    private static readonly Process _process;
     static ProcessInfoHelper()
     {
-        _process = Process.GetCurrentProcess();
-        _fileVersionInfo = _process.MainModule.FileVersionInfo;
+        _fileVersionInfo = Process.GetCurrentProcess().MainModule.FileVersionInfo;
     }
 
     /// <summary>
@@ -45,23 +40,5 @@ public static partial class ProcessInfoHelper
     public static Version GetVersion()
     {
         return new Version(_fileVersionInfo.FileMajorPart, _fileVersionInfo.FileMinorPart, _fileVersionInfo.FileBuildPart, _fileVersionInfo.FilePrivatePart);
-    }
-
-    /// <summary>
-    /// Retrieves the file version information for the current assembly.
-    /// </summary>
-    /// <returns>Returns a FileVersionInfo object containing version details.</returns>
-    public static FileVersionInfo GetFileVersionInfo()
-    {
-        return _fileVersionInfo;
-    }
-
-    /// <summary>
-    /// Retrieves the current process instance.
-    /// </summary>
-    /// <returns>Returns the current Process object.</returns>
-    public static Process GetProcess()
-    {
-        return _process;
     }
 }

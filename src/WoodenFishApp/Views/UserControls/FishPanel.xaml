@@ -7,9 +7,7 @@
     xmlns:behaviors="using:CommunityToolkit.WinUI.Behaviors"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:i="using:Microsoft.Xaml.Interactivity"
-    xmlns:local="using:WoodenFishApp.Views.UserControls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:media="using:CommunityToolkit.WinUI.Media"
     xmlns:ui="using:CommunityToolkit.WinUI"
     mc:Ignorable="d">
     <UserControl.Resources>
@@ -79,13 +77,6 @@
                         To="1"
                         Duration="0:0:0.12" />
                 </animations:AnimationSet>
-            </animations:Explicit.Animations>
-        </Image>
-
-        <!--  木鱼棍  -->
-        <Image x:Name="StickImage">
-            <animations:Explicit.Animations>
-                <animations:AnimationSet x:Name="StickHitAnimation" />
             </animations:Explicit.Animations>
         </Image>
 

@@ -3,7 +3,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using WoodenFishApp.Activation;
 using WoodenFishApp.Core.DataAccess;
 using WoodenFishApp.Models;
@@ -15,7 +14,6 @@ public class ActivationService : IActivationService
 {
     private readonly AppCountState _appCountState;
     private readonly ActivationHandler<LaunchActivatedEventArgs> _defaultHandler;
-    private readonly IEnumerable<IActivationHandler> _activationHandlers;
     private readonly IDbContextFactory<AppDbContext> _dbContextFactory;
     private readonly IThemeSettings _themeSelectorService;
     private readonly ILanguageSettings _langSelectorService;
@@ -26,7 +24,6 @@ public class ActivationService : IActivationService
     public ActivationService(
         AppCountState appCountState,
         ActivationHandler<LaunchActivatedEventArgs> defaultHandler,
-        IEnumerable<IActivationHandler> activationHandlers,
         IDbContextFactory<AppDbContext> dbContextFactory,
         IThemeSettings themeSelectorService,
         ILanguageSettings langSelectorService,
@@ -36,7 +33,6 @@ public class ActivationService : IActivationService
     {
         _appCountState = appCountState;
         _defaultHandler = defaultHandler;
-        _activationHandlers = activationHandlers;
         _dbContextFactory = dbContextFactory;
         _themeSelectorService = themeSelectorService;
         _langSelectorService = langSelectorService;
@@ -50,17 +46,14 @@ public class ActivationService : IActivationService
         // Execute tasks before activation.
         await InitializeAsync();
 
-        // Set the MainWindow Content.
-        if (App.MainWindow.Content == null)
-        {
-            App.MainWindow.Content = new Frame();
-        }
+        // Ensure MainWindow is constructed so NavigationService.Frame is initialized.
+        var mainWindow = App.MainWindow;
 
         // Handle activation via ActivationHandlers.
         await HandleActivationAsync(activationArgs);
 
         // Activate the MainWindow.
-        App.MainWindow.Activate();
+        mainWindow.Activate();
 
         // Execute tasks after activation.
         await StartupAsync();
@@ -68,15 +61,8 @@ public class ActivationService : IActivationService
 
     private async Task HandleActivationAsync(object activationArgs)
     {
-        var activationHandler = _activationHandlers.FirstOrDefault(h => h.CanHandle(activationArgs));
-
-        if (activationHandler != null)
-        {
-            await activationHandler.HandleAsync(activationArgs);
-        }
-
         if (_defaultHandler.CanHandle(activationArgs))
-        { 
+        {
             await _defaultHandler.HandleAsync(activationArgs);
         }
     }

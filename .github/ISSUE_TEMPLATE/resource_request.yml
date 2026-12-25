@@ -1,0 +1,45 @@
+name: 🪵 素材 / 音效 / 经文建议
+description: 推荐希望收录的木鱼外观素材、敲击音效或精选经文内容
+title: "[Resource]: "
+labels: ["resource"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        如果你有喜爱的木鱼外观风格、清脆沉静的敲击音效，或想要推荐的经文 / 禅意文案，欢迎在这里提交建议！
+
+  - type: dropdown
+    id: resource-type
+    attributes:
+      label: 建议类型
+      options:
+        - 木鱼 / 木槌视觉素材
+        - 敲击音效
+        - 精选经文 / 提示文案
+    validations:
+      required: true
+
+  - type: input
+    id: resource-name
+    attributes:
+      label: 建议名称
+      description: 给这项素材、音效或经文起一个简洁的名称
+      placeholder: 例如：紫檀木鱼 / 沉厚低音木鱼声 / 心经节选
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 风格描述与适用场景
+      description: 描述期望的视觉风格（含浅/深色主题设想）、听觉质感或文案意境
+      placeholder: 例如：偏温润木质感的浅色木鱼图标，敲击声更沉稳柔和……
+    validations:
+      required: true
+
+  - type: textarea
+    id: source
+    attributes:
+      label: 参考素材或灵感来源（可选）
+      description: 如有可商用 / CC0 免费素材链接或参考图，欢迎附上
+      placeholder: 在此粘贴参考链接或截图

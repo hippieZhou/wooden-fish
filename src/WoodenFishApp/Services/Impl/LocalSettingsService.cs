@@ -1,4 +1,4 @@
-﻿// Copyright (c) hippieZhou. All rights reserved.
+// Copyright (c) hippieZhou. All rights reserved.
 
 using Microsoft.Extensions.Options;
 using Windows.Storage;
@@ -11,10 +11,8 @@ namespace WoodenFishApp.Services.Impl;
 
 public class LocalSettingsService : ILocalSettingsService
 {
-    private const string _defaultApplicationDataFolder = "WoodenFishApp/ApplicationData";
     private const string _defaultLocalSettingsFile = "LocalSettings.json";
     private readonly IFileService _fileService;
-    private readonly LocalSettingsOptions _options;
 
     private readonly string _applicationDataFolder;
     private readonly string _localsettingsFile;
@@ -26,10 +24,9 @@ public class LocalSettingsService : ILocalSettingsService
     public LocalSettingsService(IFileService fileService, IOptions<LocalSettingsOptions> options)
     {
         _fileService = fileService;
-        _options = options.Value;
 
-        _applicationDataFolder = RuntimeHelper.GetAppDirectory() ?? _defaultApplicationDataFolder;
-        _localsettingsFile = _options.LocalSettingsFile ?? _defaultLocalSettingsFile;
+        _applicationDataFolder = RuntimeHelper.GetAppDirectory();
+        _localsettingsFile = options.Value.LocalSettingsFile ?? _defaultLocalSettingsFile;
 
         _settings = new Dictionary<string, object>();
     }

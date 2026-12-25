@@ -1,4 +1,4 @@
-﻿// Copyright (c) hippieZhou. All rights reserved.
+// Copyright (c) hippieZhou. All rights reserved.
 
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
@@ -22,7 +22,6 @@ public class PersistenceService : IPersistenceService
         public const string CurrentScripture = "CurrentScripture";
         public const string Volume = "Volume";
         public const string IsMuted = "IsMuted";
-        public const string Theme = "Theme";   // Light / Dark / Default
         public const string IsAlwaysOnTop = "IsAlwaysOnTop";
         public const string DailyGoal = "DailyGoal";
     }
@@ -70,12 +69,6 @@ public class PersistenceService : IPersistenceService
         => await SetBoolAsync(Keys.IsMuted, value);
 
     // ==================== 外观相关 ====================
-
-    public async Task<string> GetThemeAsync()
-        => await GetStringAsync(Keys.Theme) ?? "Default";
-
-    public async Task SetThemeAsync(string theme)
-        => await SetStringAsync(Keys.Theme, theme);
 
     public async Task<bool> GetIsAlwaysOnTopAsync()
         => await GetBoolAsync(Keys.IsAlwaysOnTop, false);

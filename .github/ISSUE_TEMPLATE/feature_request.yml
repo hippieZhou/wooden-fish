@@ -1,0 +1,49 @@
+name: ✨ 功能建议 / Feature Request
+description: 提出新功能想法、交互细节优化或体验改进建议
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎为 **电子木鱼 (WoodenFishApp)** 提出新的功能想法或交互建议！
+        我们致力于保持克制、简洁、自然的敲击体验，请尽量结合具体使用场景描述你的需求。
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 建议所属方向
+      options:
+        - 木鱼敲击与动效体验
+        - 音效与经文自定义
+        - 数据统计与每日目标
+        - 系统托盘与桌面浮窗
+        - 界面布局与个性化设置
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 使用场景与痛点
+      description: 你在什么使用场景下遇到了不便，或希望解决什么问题？
+      placeholder: 例如：在托盘浮窗开启自动敲击时，我希望能够自定义敲击间隔……
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: 期望的实现效果
+      description: 描述你理想中的交互方式或功能表现
+      placeholder: 例如：在设置页增加自动敲击频率选项……
+    validations:
+      required: true
+
+  - type: textarea
+    id: reference
+    attributes:
+      label: 补充参考（可选）
+      description: 如有参考应用、设计草图或相关链接，欢迎附在此处
+      placeholder: 在此粘贴参考截图或说明

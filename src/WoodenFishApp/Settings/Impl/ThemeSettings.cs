@@ -1,4 +1,4 @@
-﻿// Copyright (c) hippieZhou. All rights reserved.
+// Copyright (c) hippieZhou. All rights reserved.
 
 using Microsoft.UI.Xaml;
 using WoodenFishApp.Services;
@@ -21,7 +21,6 @@ public class ThemeSettings : IThemeSettings
     public async Task InitializeAsync()
     {
         Theme = await LoadThemeFromSettingsAsync();
-        await Task.CompletedTask;
     }
 
     public async Task SetThemeAsync(ElementTheme theme)
@@ -32,14 +31,14 @@ public class ThemeSettings : IThemeSettings
         await SaveThemeInSettingsAsync(Theme);
     }
 
-    public async Task SetRequestedThemeAsync()
+    public Task SetRequestedThemeAsync()
     {
         if (App.MainWindow.Content is FrameworkElement rootElement)
         {
             rootElement.RequestedTheme = Theme;
         }
 
-        await Task.CompletedTask;
+        return Task.CompletedTask;
     }
 
     private async Task<ElementTheme> LoadThemeFromSettingsAsync()

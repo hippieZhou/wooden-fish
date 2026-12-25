@@ -1,17 +1,15 @@
-﻿// Copyright (c) hippieZhou. All rights reserved.
+// Copyright (c) hippieZhou. All rights reserved.
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using WoodenFishApp.Models;
-using WoodenFishApp.Services;
 using WoodenFishApp.Settings;
 
 namespace WoodenFishApp.ViewModels;
 
-public partial class TrayFlyoutViewModel :  ObservableRecipient
+public partial class TrayFlyoutViewModel : ObservableObject
 {
     private readonly DispatcherTimer _timer;
     private readonly IThemeSettings _themeSettings;
@@ -41,11 +39,6 @@ public partial class TrayFlyoutViewModel :  ObservableRecipient
     private void Loaded()
     {
         Theme = _themeSettings.Theme;
-    }
-
-    [RelayCommand]
-    private void Unloaded()
-    {
     }
 
     [RelayCommand]

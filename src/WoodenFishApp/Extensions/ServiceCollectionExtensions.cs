@@ -4,10 +4,8 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Serilog;
@@ -31,16 +29,13 @@ namespace WoodenFishApp.Extensions;
 
 public static class ServiceCollectionExtensions
 {
-    public static IServiceCollection RegisterAll(
-        this IServiceCollection services,
-        HostBuilderContext context)
+    public static IServiceCollection RegisterAll(this IServiceCollection services)
     {
         #region Activation Handlers
         services.AddTransient<ActivationHandler<LaunchActivatedEventArgs>, DefaultActivationHandler>();
         #endregion
 
         #region Services
-        services.AddSingleton<IDispatcher, Dispatcher>(sp => new Dispatcher(DispatcherQueue.GetForCurrentThread()));
         services.AddSingleton<IActivationService, ActivationService>();
         services.AddSingleton<INavigationService, NavigationService>();
         services.AddSingleton<IAudioService, AudioService>();
