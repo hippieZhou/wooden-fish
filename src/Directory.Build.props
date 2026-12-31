@@ -41,13 +41,6 @@
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
   </PropertyGroup>
 
-  <!-- Unified output paths: only the WinUI app sets UseCustomUnifiedOutDir -->
-  <PropertyGroup Condition="'$(UseCustomUnifiedOutDir)' == 'true'">
-    <BuildOutDir>$([MSBuild]::NormalizeDirectory('$(SolutionDir)', '_build', '$(Platform)', '$(Configuration)'))</BuildOutDir>
-    <OutDir>$([MSBuild]::NormalizeDirectory('$(BuildOutDir)', '$(MSBuildProjectName)', 'bin'))</OutDir>
-    <IntDir>$([MSBuild]::NormalizeDirectory('$(BuildOutDir)', '$(MSBuildProjectName)', 'obj'))</IntDir>
-  </PropertyGroup>
-
   <ItemGroup>
   	<AdditionalFiles Include="$(EditorConfigFilePath)" />
   </ItemGroup>

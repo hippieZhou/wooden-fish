@@ -1,0 +1,172 @@
+name: Release MSIX
+
+on:
+  workflow_dispatch:
+    inputs:
+      prerelease:
+        description: '标记为预发布版本 (Pre-release)'
+        type: boolean
+        default: false
+      release_notes:
+        description: '附加发布说明（可选）'
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build MSIX & Create Release (x64)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate timestamp version (UTC+8)
+        shell: pwsh
+        run: |
+          $tz = [System.TimeZoneInfo]::FindSystemTimeZoneById('China Standard Time')
+          $now = [System.TimeZoneInfo]::ConvertTime([DateTimeOffset]::UtcNow, $tz)
+
+          # MSIX 要求 4 段版本号，每段均为 0-65535 的无前导零整数: yyyy.MMdd.HHmm.ss
+          $major = $now.Year
+          $minor = [int]$now.ToString('MMdd')
+          $build = [int]$now.ToString('HHmm')
+          $revision = $now.Second
+
+          $version = "$major.$minor.$build.$revision"
+          $tag = "v$version"
+
+          Write-Host "Generated MSIX Version : $version"
+          Write-Host "Generated Release Tag  : $tag"
+
+          "VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "TAG=$tag" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Update Package.appxmanifest version
+        shell: pwsh
+        run: |
+          $manifestPath = 'src/WoodenFishApp/Package.appxmanifest'
+          [xml]$manifest = Get-Content -LiteralPath $manifestPath -Raw
+          $manifest.Package.Identity.Version = $env:VERSION
+          $manifest.Save((Resolve-Path $manifestPath).Path)
+          Write-Host "Updated Package.appxmanifest Identity.Version to $env:VERSION"
+
+      - name: Setup .NET 11
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Prepare signing certificate
+        shell: pwsh
+        env:
+          MSIX_CERT_BASE64: ${{ secrets.MSIX_CERT_BASE64 }}
+          MSIX_CERT_PASSWORD: ${{ secrets.MSIX_CERT_PASSWORD }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:MSIX_CERT_BASE64) -or [string]::IsNullOrWhiteSpace($env:MSIX_CERT_PASSWORD)) {
+            throw 'Missing required secrets: MSIX_CERT_BASE64 and/or MSIX_CERT_PASSWORD.'
+          }
+
+          $certDir = Join-Path $env:RUNNER_TEMP 'msix-cert'
+          New-Item -ItemType Directory -Path $certDir -Force | Out-Null
+
+          $pfxPath = Join-Path $certDir 'WoodenFishApp.pfx'
+          $cerPath = Join-Path $certDir 'WoodenFishApp.cer'
+
+          [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:MSIX_CERT_BASE64))
+
+          # 导出公钥 .cer 供用户导入信任（不包含私钥）
+          $x509 = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new(
+            $pfxPath,
+            $env:MSIX_CERT_PASSWORD,
+            [System.Security.Cryptography.X509Certificates.X509KeyStorageFlags]::Exportable
+          )
+          try {
+            $cerBytes = $x509.Export([System.Security.Cryptography.X509Certificates.X509ContentType]::Cert)
+            [IO.File]::WriteAllBytes($cerPath, $cerBytes)
+            Write-Host "Loaded certificate Subject: $($x509.Subject)"
+          }
+          finally {
+            $x509.Dispose()
+          }
+
+          "CERT_PFX_PATH=$pfxPath" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "CERT_CER_PATH=$cerPath" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Restore NuGet packages
+        shell: pwsh
+        run: |
+          dotnet restore src/WoodenFishApp/WoodenFishApp.csproj -r win-x64
+
+      - name: Build & Package MSIX (x64)
+        shell: pwsh
+        env:
+          MSIX_CERT_PASSWORD: ${{ secrets.MSIX_CERT_PASSWORD }}
+        run: |
+          $appxDir = Join-Path $env:GITHUB_WORKSPACE 'appx-output'
+          New-Item -ItemType Directory -Path $appxDir -Force | Out-Null
+
+          dotnet build src/WoodenFishApp/WoodenFishApp.csproj `
+            --no-restore `
+            -c Release `
+            -p:Platform=x64 `
+            -p:RuntimeIdentifier=win-x64 `
+            -p:Version=$env:VERSION `
+            -p:AssemblyVersion=$env:VERSION `
+            -p:FileVersion=$env:VERSION `
+            -p:GenerateAppxPackageOnBuild=true `
+            -p:AppxBundle=Never `
+            -p:UapAppxPackageBuildMode=SideloadOnly `
+            -p:AppxPackageSigningEnabled=true `
+            -p:PackageCertificateKeyFile="$env:CERT_PFX_PATH" `
+            -p:PackageCertificatePassword="$env:MSIX_CERT_PASSWORD" `
+            -p:AppxPackageDir="$appxDir\"
+
+      - name: Collect release artifacts & checksums
+        shell: pwsh
+        run: |
+          $artifactsDir = Join-Path $env:GITHUB_WORKSPACE 'release-artifacts'
+          New-Item -ItemType Directory -Path $artifactsDir -Force | Out-Null
+
+          $msixFile = Get-ChildItem -Path (Join-Path $env:GITHUB_WORKSPACE 'appx-output') -Recurse -Filter '*.msix' | Select-Object -First 1
+          if (-not $msixFile) {
+            throw 'No .msix package was generated in appx-output.'
+          }
+
+          $targetMsix = Join-Path $artifactsDir "WoodenFishApp-$env:TAG-win-x64.msix"
+          Copy-Item -LiteralPath $msixFile.FullName -Destination $targetMsix -Force
+          Copy-Item -LiteralPath $env:CERT_CER_PATH -Destination (Join-Path $artifactsDir 'WoodenFishApp.cer') -Force
+
+          $hashes = Get-ChildItem -Path $artifactsDir -File | Sort-Object Name | ForEach-Object {
+            $hash = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $($_.Name)"
+          }
+          $hashes | Out-File -FilePath (Join-Path $artifactsDir 'SHA256SUMS.txt') -Encoding utf8
+
+          Get-ChildItem -Path $artifactsDir | Format-Table Name, Length -AutoSize
+
+      - name: Clean up temporary private key
+        if: always()
+        shell: pwsh
+        run: |
+          if ($env:CERT_PFX_PATH -and (Test-Path -LiteralPath $env:CERT_PFX_PATH)) {
+            Remove-Item -LiteralPath $env:CERT_PFX_PATH -Force
+          }
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          name: WoodenFishApp ${{ env.TAG }}
+          prerelease: ${{ inputs.prerelease }}
+          generate_release_notes: true
+          body: |
+            ${{ inputs.release_notes }}
+
+            ### 安装说明
+            1. 首次安装自签名 MSIX 包前，请先下载 `WoodenFishApp.cer`，右键选择 **安装证书** → **本地计算机** → **将所有的证书都放入下列存储** → **受信任人（Trusted People）**。
+            2. 双击 `WoodenFishApp-${{ env.TAG }}-win-x64.msix` 完成安装。
+          files: |
+            release-artifacts/*
